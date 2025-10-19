@@ -1,0 +1,495 @@
+
+**
+** This theme is a fork of dracula/quassel https://github.com/dracula/quassel
+** which is a fork of DarkSolarized (https://gist.github.com/Zren/e91ad5197f9d6b6d410f)
+** using Dracula colours (https://github.com/dracula/dracula-theme)
+**/
+
+/**
+** Theme Notes:
+**  - This theme is designed to work on top of the Fusion or the Plastique client style.
+**    It will look weird on almost all the others (including the system default).
+**    (Settings > Configure Quassel (F7) > Interface > Client Style)
+*/
+
+/**
+** Helpful Links:
+**  - QT:
+**      http://qt-project.org/doc/qt-4.8/stylesheet-syntax.html
+**      http://doc.qt.nokia.com/4.7-snapshot/stylesheet-reference.html
+**      http://doc.qt.nokia.com/4.7-snapshot/stylesheet-examples.html
+**  - Plastique Client Style:
+**      https://qt.gitorious.org/qt/qt/source/src/gui/styles/qplastiquestyle.cpp
+**      https://github.com/mirror/qt/blob/4.8/src/gui/styles/qplastiquestyle.cpp
+**  - Quassel Stylesheet Gallery:
+**      http://bugs.quassel-irc.org/projects/1/wiki/Stylesheet_Gallery
+**      http://bugs.quassel-irc.org/projects/1/wiki/Stylesheet_Gallery#DarkMonokaiqss
+*/
+
+/**
+**  - QSS Notes:
+**      Quassel stylesheets also support Palette { role: color; } for setting the system
+**      palette. See the QPalette docs for available roles, and convert them into qss-style
+**      attributes, so ButtonText would become button-text or see qssparser.cpp In fact,
+**      qssparser.cpp is the authorative source for Quassel's qss syntax that contains all
+**      the extensions over standard Qt qss syntax.
+**      See:
+**          http://qt-project.org/doc/qt-4.8/qpalette.html#ColorRole-enum
+**          https://github.com/quassel/quassel/blob/master/src/uisupport/qssparser.cpp
+**
+*/
+
+Palette {
+    /* Window colors */
+    window: #181926;
+    background: #24273a;
+    foreground: #cad3f5;
+
+    base: #1e2030;
+    alternate-base: #181926;
+
+    /* Just setting palette(tooltip-base) doesn't work as intended so we set it in
+    ** a QTooltip{} rule as well.
+    */
+    tooltip-base: #363a4f; // palette(base)
+    tooltip-text: #cad3f5; // palette(text)
+
+    /* The following attributes should be done in a scale */
+    light: #939ab7; // Tab Borders, Scrollbar handle grips, Titled Panel border (Settings)
+    midlight: #6e738d; // ?
+    button: #24273a; // Menu BG, Scrollbar and Button base.
+    mid: #363a4f; // Titled Panel border (Settings)
+    dark: #1e2030; // TreeView [-] and ... color (Also various borders in Windows Client Style)
+    shadow: #181926; // ?
+
+    /* Text colors */
+    text: #cad3f5;
+    subtext: #b8c0e0;
+    subtext0: #a5adcb;
+    button-text: #cad3f5;
+
+    highlight: #c6a0f6;
+
+    /* Link colors */
+    link: #8aadf4;
+    link-visited: #939ab7;
+
+    /* Color of the marker line in the chat view. BG Node that is overlayed on the first new ChatLine. */
+    // 0 -> 0.1 (sharp line)
+    marker-line: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 #ed8796, stop: 0.1 #ed8796, stop: 0.1 transparent);
+}
+
+/*
+** Base Object Colors
+*/
+
+/* Tables */
+// QTreeView#settingsTree -> Tree in the Settings popup.
+
+QTreeView, QTableView {
+    alternate-background-color: #363a4f;
+    // background-color: palette(shadow);
+    border: 0px;
+}
+
+QTreeView {
+  selection-background-color: transparent;
+}
+
+QTreeView::item {
+  border-left: 2px solid palette(background);
+}
+
+QTreeView::item:focus {
+  border-width: 0 0 0 0;
+  outline: none;
+  color: palette(button-text);
+  background: palette(background);
+}
+
+QTreeView::item:selected {
+  border-width: 0 0 0 0;
+  color: palette(button-text);
+  background: palette(background);
+}
+
+QTreeView::item:hover {
+  background: palette(dark);
+}
+
+QTreeView::item:selected:active{
+  color: palette(button-text);
+  background: palette(background);
+  border-color: palette(highlight);
+}
+
+QTreeView::item:selected:!active {
+  color: palette(button-text);
+  background: palette(dark);
+  border-color: palette(highlight);
+}
+
+/* Scrollbar */
+/* From Quassel Wiki: http://sprunge.us/iZGB */
+QScrollBar {
+    //background: transparent;
+    background: palette(base);
+    margin: 0;
+}
+QScrollBar:hover {
+    /* Optional: Subtle accent of scrolling area on hover */
+    background: #161616; /* base +2 */
+}
+QScrollBar:vertical {
+    width: 8px;
+}
+QScrollBar:horizontal {
+    height: 8px;
+}
+
+QScrollBar::handle {
+    padding: 0;
+    margin: 2px;
+    border-radius: 2px;
+    border: 2px solid palette(midlight);
+    background: palette(midlight);
+}
+
+QScrollBar::handle:vertical {
+    min-height: 20px;
+    min-width: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    min-width: 20px;
+    min-height: 0px;
+}
+QScrollBar::handle:hover {
+    border-color: palette(light);
+    background: palette(light);
+}
+QScrollBar::handle:pressed {
+    background: palette(highlight);
+    border-color: palette(highlight);
+}
+
+QScrollBar::add-line , QScrollBar::sub-line {
+    height: 0px;
+    border: 0px;
+}
+QScrollBar::up-arrow, QScrollBar::down-arrow {
+    border: 0px;
+    width: 0px;
+    height: 0px;
+}
+
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: none;
+}
+
+/* Input Box */
+MultiLineEdit {
+    //background: palette(base);
+    //color: palette(foreground);
+}
+
+/* Widgets */
+/* http://doc.qt.nokia.com/4.7-snapshot/qdockwidget.html */
+//QMainWindow,
+QMainWindow QAbstractScrollArea {
+    //border: 0; // Remove borders.
+    border: 1px solid palette(shadow);
+}
+
+QMainWindow {
+    //background: palette(mid); // Main window trim
+}
+
+/* Splitter */
+/* The splits between QDockWidgets and QMainWindow is a different element. */
+QSplitter::handle,
+QMainWindow::separator {
+	background: palette(dark);
+}
+QSplitter::handle:horizontal:hover,
+QMainWindow::separator:vertical:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 palette(window), stop: 0.5 palette(light), stop: 1 palette(window));
+}
+
+QSplitter::handle:vertical:hover,
+QMainWindow::separator:horizontal:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 palette(window), stop: 0.5 palette(light), stop: 1 palette(window));
+}
+
+/* Menu Bar / Context Menues */
+QMenu {
+    margin: 5px; // A bit of nice padding around menu items.
+}
+
+/* ToolTip */
+/* Note: You cannot create transparent sections in the popup box without a mask set. Thus the black edges outside the rounded borders. */
+QToolTip {
+    border: 2px solid #202020; // palette(dark)
+    border-radius: 2px;
+    background: palette(base)
+    color: white; // palette(text)
+}
+
+/* Tabs */
+/*
+    The palette is designed for the selected one to be darker. So we need to change it. Decided to do a simple line.
+    tab:bottom and tab:top reverse y1 and y2 on the linear gradients.
+
+    Tab Shadow: #444444 (light)
+    Tab Hover: #666
+    Tab Selected: palette(highlight)
+*/
+
+//QTabWidget{}
+//QTabWidget::pane {}
+
+QTabWidget::tab-bar {
+    alignment: center;
+}
+
+QTabBar::tab {
+    min-width: 30px;
+    height: 20px;
+}
+
+QTabBar::tab:bottom:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 palette(highlight), stop: 0.2 palette(highlight), stop: 0.2 transparent);
+}
+
+QTabBar::tab:top:selected {
+    background: qlineargradient(x1: 0, y1: 1, x2: 0, y2: 0, stop: 0 palette(highlight), stop: 0.2 palette(highlight), stop: 0.2 transparent);
+}
+
+QTabBar::tab:!selected {
+    color: #888;
+}
+
+QTabBar::tab:bottom:!selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 palette(light), stop: 0.2 palette(light), stop: 0.2 transparent);
+}
+
+QTabBar::tab:top:!selected {
+    background: qlineargradient(x1: 0, y1: 1, x2: 0, y2: 0, stop: 0 palette(light), stop: 0.2 palette(light), stop: 0.2 transparent);
+}
+
+QTabBar::tab:!selected:hover {
+    color: #aaa;
+}
+
+QTabBar::tab:bottom:!selected:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 #666, stop: 0.2 #666, stop: 0.2 transparent);
+}
+
+QTabBar::tab:top:!selected:hover {
+    background: qlineargradient(x1: 0, y1: 1, x2: 0, y2: 0, stop: 0 #666, stop: 0.2 #666, stop: 0.2 transparent);
+}
+
+/*
+** Quassel CSS
+*/
+
+/* Main Chat Background Override */
+ChatView {
+    background: #363a4f;
+}
+ChatView QScrollBar {
+    background: #363a4f;
+}
+ChatView QScrollBar:hover {
+    background: #363a4f;
+}
+
+ChatView QScrollBar::handle {
+    border-color: #f5a97f;
+    background: #f5a97f;
+}
+
+ChatView QScrollBar::handle:hover {
+    border-color: #f5a97f;
+    background: #f5a97f;
+}
+
+/**/
+QStatusBar {}
+QStatusBar::item {
+    border: none;
+}
+QStatusBar QLabel {
+    color: #888;
+}
+
+/* https://github.com/quassel/quassel/blob/master/src/qtui/ui/msgprocessorstatuswidget.ui */
+QStatusBar MsgProcessorStatusWidget {}
+QStatusBar MsgProcessorStatusWidget QLabel#label {}
+QStatusBar MsgProcessorStatusWidget QProgressBar#progressBar {}
+
+/* https://github.com/quassel/quassel/blob/master/src/qtui/ui/coreconnectionstatuswidget.ui */
+QStatusBar CoreConnectionStatusWidget {}
+QStatusBar CoreConnectionStatusWidget QLabel#messageLabel {}
+QStatusBar CoreConnectionStatusWidget QProgressBar#progressBar {}
+QStatusBar CoreConnectionStatusWidget QLabel#lagLabel {}
+QStatusBar CoreConnectionStatusWidget QLabel#sslLabel {
+    qproperty-pixmap: none; /* Hide the SSL status icon */
+}
+
+
+/* Topic Box */
+StyledLabel#topicLabel { background: palette(base); }
+
+/* Buffer / Channel List */
+/**
+    state: inactive, channel-event, unread-message, highlighted
+    type: query, channel, network
+**/
+ChatListItem { foreground: palette(text); }
+ChatListItem[state="inactive"] { foreground: #b8c0e0; }
+ChatListItem[state="channel-event"] { foreground: palette(text); } /* palette(button-text) */
+ChatListItem[state="unread-message"] { foreground: #eed49f; }
+ChatListItem[state="highlighted"] { foreground: #f5a97f; }
+
+ChatListItem[type="network", state="unread-message"] { foreground: #eed49f; }
+ChatListItem[type="network", state="highlighted"] { foreground: #f5a97f; }
+ChatListItem[type="query", state="unread-message"] { foreground: #eed49f; }
+
+
+/* Nick List */
+/**
+    state: away
+    type: user, category
+**/
+NickListItem[type="category"] { foreground: #cad3f5; }
+NickListItem[type="user"] { foreground: palette(text) }
+NickListItem[type="user", state="away"] { foreground: #a5adcb; }
+
+
+
+/* Chatbox Line Formatting */
+ChatLine[label="highlight"] {
+    foreground: palette(alternate-base);
+    background: #f5a97f;
+}
+
+/*
+** Option: Bold highlighted text, but not the timestamp.
+*/
+/*
+ChatLine[label="highlight"] { font-weight: bold; }
+ChatLine::timestamp[label="highlight"]{ font-weight: normal; }
+*/
+
+ChatLine::timestamp[label="highlight"] { foreground: #b8c0e0; }
+
+ChatLine::timestamp {  }
+
+/* ::contents == Message */
+ChatLine::contents {
+    /* Can only set background */
+}
+
+ChatLine#plain { foreground: palette(text); }
+ChatLine#notice { foreground: #8bd5ca; }
+ChatLine#action { foreground: #a5adcb; font-style: italic; font-weight: bold; }
+ChatLine#nick { foreground: palette(text); }
+ChatLine#mode { foreground: palette(text); }
+ChatLine#join { foreground: palette(text); }
+ChatLine#part { foreground: palette(text); }
+ChatLine#quit { foreground: palette(text); }
+ChatLine#kick { foreground: palette(text); }
+ChatLine#kill { foreground: palette(text); }
+ChatLine#server { foreground: #8bd5ca; }
+ChatLine#info { foreground: #f5a97f; }
+ChatLine#error { foreground: #ed8796; }
+ChatLine#daychange { foreground: #a6da95; }
+ChatLine#topic { foreground: #b8c0e0; }
+ChatLine#netsplit-join { foreground: #f5a97f; }
+ChatLine#netsplit-quit { foreground: #f5a97f; }
+
+ChatLine::timestamp {
+    foreground: #a5adcb;
+    // Resets the timestemp font during #action and other possible formatting.
+    font-style: normal;
+    font-weight: normal;
+}
+
+ChatLine::url {
+    foreground: palette(link);
+    //font-style: underline; // Uncomment if you always want an underline on links.
+}
+
+/* Sender Colors */
+ChatLine::sender#plain[sender="self"] { foreground: palette(text); }
+
+ChatLine::sender#plain[sender="0"] { foreground: #f4dbd6; }
+ChatLine::sender#plain[sender="1"] { foreground: #f0c6c6; }
+ChatLine::sender#plain[sender="2"] { foreground: #f5bde6; }
+ChatLine::sender#plain[sender="3"] { foreground: #c6a0f6; }
+ChatLine::sender#plain[sender="4"] { foreground: #ed8796; }
+ChatLine::sender#plain[sender="5"] { foreground: #ee99a0; }
+ChatLine::sender#plain[sender="6"] { foreground: #f5a97f; }
+ChatLine::sender#plain[sender="7"] { foreground: #eed49f; }
+
+ChatLine::sender#plain[sender="8"] { foreground: #a6da95; }
+ChatLine::sender#plain[sender="9"] { foreground: #8bd5ca; }
+ChatLine::sender#plain[sender="a"] { foreground: #91d7e3; }
+ChatLine::sender#plain[sender="b"] { foreground: #7dc4e4; }
+ChatLine::sender#plain[sender="c"] { foreground: #8aadf4; }
+ChatLine::sender#plain[sender="d"] { foreground: #b7bdf8; }
+ChatLine::sender#plain[sender="e"] { foreground: #c6a0f6; }
+ChatLine::sender#plain[sender="f"] { foreground: #f5a97f; }
+
+/*
+** mIRC formats
+*/
+ChatLine[format="bold"] { font-weight: bold;}
+ChatLine[format="italic"] { font-style: italic; }
+ChatLine[format="underline"] { font-style: underline; }
+
+/* A list of all the colors for easy convienience */
+/*
+ChatLine[fg-color="0"] { foreground: palette(text); }
+ChatLine[bg-color="0"] { background: palette(text); }
+ChatLine[fg-color="1"] { foreground: palette(alternate-base); }
+ChatLine[bg-color="1"] { background: palette(alternate-base); }
+ChatLine[fg-color="2"] { foreground: #8aadf4; }
+ChatLine[bg-color="2"] { background: #8aadf4; }
+ChatLine[fg-color="3"] { foreground: #a6da95; }
+ChatLine[bg-color="3"] { background: #a6da95; }
+ChatLine[fg-color="4"] { foreground: #ee99a0; }
+ChatLine[bg-color="4"] { background: #ee99a0; }
+ChatLine[fg-color="5"] { foreground: #ed8796; }
+ChatLine[bg-color="5"] { background: #ed8796; }
+ChatLine[fg-color="6"] { foreground: #c6a0f6; }
+ChatLine[bg-color="6"] { background: #c6a0f6; }
+ChatLine[fg-color="7"] { foreground: #f5a97f; }
+ChatLine[bg-color="7"] { background: #f5a97f; }
+ChatLine[fg-color="8"] { foreground: #eed49f; }
+ChatLine[bg-color="8"] { background: #eed49f; }
+ChatLine[fg-color="9"] { foreground: #a6da95; }
+ChatLine[bg-color="9"] { background: #a6da95; }
+ChatLine[fg-color="a"] { foreground: #8bd5ca; }
+ChatLine[bg-color="a"] { background: #8bd5ca; }
+ChatLine[fg-color="b"] { foreground: #7dc4e4; }
+ChatLine[bg-color="b"] { background: #7dc4e4; }
+ChatLine[fg-color="c"] { foreground: #91d7e3; }
+ChatLine[bg-color="c"] { background: #91d7e3; }
+ChatLine[fg-color="d"] { foreground: #939ab7; }
+ChatLine[bg-color="d"] { background: #939ab7; }
+ChatLine[fg-color="e"] { foreground: #a5adcb; }
+ChatLine[bg-color="e"] { background: #a5adcb; }
+ChatLine[fg-color="f"] { foreground: #b8c0e0; }
+ChatLine[bg-color="f"] { background: #b8c0e0; }
+*/
+
+/*
+** OS X: Workaround Pallete {} bug
+**  - https://stackoverflow.com/questions/19748752/qt-style-qpalettewindowtext-color-reverts-after-application-starts
+*/
+
+QWidget {
+    color: #cad3f5;
+}
